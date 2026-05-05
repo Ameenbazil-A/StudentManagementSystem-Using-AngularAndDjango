@@ -1,0 +1,92 @@
+<!-- <app-header></app-header> -->
+
+<nav>
+    <button (click)="section='teachers'">View teachers</button>
+    <button (click)="section='students'">View students</button>
+    <button class="btn btn-outline-danger" (click)="logout()">logout</button>
+</nav>
+
+<div *ngIf="section === 'teachers'">
+
+<h2> TEACHER DETAILS</h2><br>
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Photo</th>
+            <th>Firstname</th>
+            <th>Lastname</th>
+            <th>Username</th>
+            <th>Email</th>
+            <th>Experience</th>
+            <th>Salary</th>
+            <th>Address</th>
+            <th>Phone number</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr *ngFor="let teacher of teachers">
+
+            <td>
+                <img [src]="getImageUrl(teacher.teacher_pic)" width="80" height="80" class="rounded-circle" *ngIf="teacher.teacher_pic">
+            </td>
+            <td>{{teacher.teacher.first_name}}</td>
+            <td>{{teacher.teacher.last_name}}</td>
+            <td>{{teacher.teacher.username}}</td>
+            <td>{{teacher.teacher.email}} </td>
+            <td>{{teacher.experience}} yrs</td>
+            <td>{{teacher.salary}}</td>
+            <td>{{teacher.teacher.address}}</td>
+            <td>{{teacher.teacher.phone_number}}</td>
+            <td>
+                <button class="btn btn_success btn-sm me-2" (click)="approveTeacher(teacher.id)" [disabled]="teacher.is_approved">Approve</button>
+                <button class="btn btn-danger btn-sm" (click)="deleteTeacher(teacher.id)">Delete</button>
+            </td>
+            
+        </tr>
+    </tbody>
+</table><br>
+
+</div>
+
+<div *ngIf="section === 'students'">
+
+<h2>STUDENT DETAILS</h2>
+
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            
+            <th>Firstname</th>
+            <th>Lastname</th>
+            <th>Username</th>
+            <th>Email</th>
+            <th>Address</th>
+            <th>Phone number</th>
+            <th>Guardian</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr *ngFor="let student of students">
+
+            <td>{{student.student.first_name}}</td>
+            <td>{{student.student.last_name}}</td>
+            <td>{{student.student.username}}</td>
+            <td>{{student.student.email}} </td>
+            <td>{{student.student.address}}</td>
+            <td>{{student.student.phone_number}}</td>
+            <td>{{student.guardian}}</td>
+            <td>
+                <button class="btn btn_success btn-sm me-2" (click)="approveStudent(student.id)" [disabled]="student.is_approved">Approve</button>
+                <button class="btn btn-danger btn-sm" (click)="deleteStudent(student.id)">Delete</button>
+            </td>
+            
+        </tr>
+    </tbody>
+</table>
+
+</div>
+
+
+
+<app-footer></app-footer>

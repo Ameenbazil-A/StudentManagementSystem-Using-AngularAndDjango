@@ -1,0 +1,91 @@
+<!-- <app-header></app-header> -->
+<nav>
+    <button (click)="section='viewprofile'">View profile</button>
+    <button (click)="section='students'">View students</button>
+    <button (click)="section='editprofile'">Edit profile</button>
+    <button class="btn btn-outline-danger" (click)="logout()">logout</button>
+</nav>
+
+<div *ngIf="section === 'viewprofile'">
+
+<h2> welcome,{{teacher.teacher.first_name}} {{teacher.teacher.last_name}}</h2>
+<p><strong>username:</strong> {{teacher.teacher.username}}</p>
+<p><strong>email:</strong> {{teacher.teacher.email}}</p>
+<p><strong>phone:</strong> {{teacher.teacher.phone_number}}</p>
+<p><strong>address:</strong> {{teacher.teacher.address}}</p>
+<p><strong>salary:</strong> {{teacher.salary}}</p>
+<p><strong>experience:</strong> {{teacher.experience}}</p>
+
+<img *ngIf="teacher.teacher_pic"
+[src]="'http://127.0.0.1:8000'+teacher.teacher_pic"
+alt="profile picture"
+width="150"
+height="150">
+
+</div>
+
+<div *ngIf="section === 'students'">
+
+<h1>STUDENT LIST</h1>
+
+<table class="table table-bordered" *ngIf="students.length > 0">
+    <thead>
+        <tr>
+            
+            <th>name</th>
+            <th>username</th>
+            <th>email</th>
+            <th>address</th>
+            <th>phone</th>
+            <th>Guardian</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        <tr *ngFor="let student of students">
+            <td>{{student.student.first_name}}  {{student.student.last_name}}  </td>
+            <td>{{student.student.username}} </td>
+            <td>{{student.student.email}} </td>
+            <td>{{student.student.address}} </td>
+            <td>{{student.student.phone_number}} </td>
+            <td>{{student.guardian}} </td>
+            
+        </tr>
+    </tbody>
+</table>
+
+
+</div>
+
+<div *ngIf="section === 'editprofile'">
+<form (ngSubmit)="updateProfile()" #editForm="ngForm">
+    <label>First Name:</label>
+    <input [(ngModel)]="teacher.teacher.first_name" name="first_name"><br><br>
+
+    <label>last Name:</label>
+    <input [(ngModel)]="teacher.teacher.last_name" name="last_name"><br><br>
+
+    <label>Email:</label>
+    <input [(ngModel)]="teacher.teacher.email" name="email"><br><br>
+
+    <label>Phone:</label>
+    <input [(ngModel)]="teacher.teacher.phone_number" name="phone_number"><br><br>
+
+    <label>Address:</label>
+    <input [(ngModel)]="teacher.teacher.address" name="address"><br><br>
+
+    <label>experience:</label>
+    <input [(ngModel)]="teacher.experience" name="experience"><br><br>
+
+        <label>salary:</label>
+    <input [(ngModel)]="teacher.salary" name="salary"><br><br>
+
+
+
+
+    <button type="submit">update</button>
+
+</form>
+</div>
+
+<app-footer></app-footer>

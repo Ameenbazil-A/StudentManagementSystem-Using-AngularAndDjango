@@ -1,0 +1,76 @@
+<!-- <app-header></app-header> -->
+<nav>
+    <button (click)="section='viewprofile'">View profile</button>
+    <button (click)="section='teachers'">View teachers</button>
+    <button (click)="section='editprofile'">Edit profile</button>
+    <button class="btn btn-outline-danger" (click)="logout()">logout</button>
+</nav>
+
+<div *ngIf="section === 'viewprofile'">
+<h2> welcome,{{student.student.first_name}} {{student.student.last_name}}</h2>
+<p><strong>username:</strong> {{student.student.username}}</p>
+<p><strong>email:</strong> {{student.student.email}}</p>
+<p><strong>phone:</strong> {{student.student.phone_number}}</p>
+<p><strong>address:</strong> {{student.student.address}}</p>
+<p><strong>guardian:</strong> {{student.guardian}}</p>
+</div>
+
+<div *ngIf="section === 'teachers'">
+
+<h1>TEACHER LIST</h1>
+
+<table class="table table-bordered" *ngIf="teachers.length > 0">
+    <thead>
+        <tr>
+
+            <th>name</th>
+            <th>username</th>
+            <th>email</th>
+            <th>address</th>
+            <th>phone</th>
+            <th>experience</th>
+            <th>salary</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        <tr *ngFor="let teacher of teachers">
+            <td>{{teacher.teacher.first_name}}  {{teacher.teacher.last_name}}  </td>
+            <td>{{teacher.teacher.username}} </td>
+            <td>{{teacher.teacher.email}} </td>
+            <td>{{teacher.teacher.address}} </td>
+            <td>{{teacher.teacher.phone_number}} </td>
+            <td>{{teacher.experience}} </td>
+            <td>{{teacher.salary}} </td>
+        </tr>
+    </tbody>
+</table>
+</div>
+
+<div *ngIf="section === 'editprofile'">
+
+<form (ngSubmit)="updateProfile()" #editForm="ngForm">
+    <label>First Name:</label>
+    <input [(ngModel)]="student.student.first_name" name="first_name"><br><br>
+
+    <label>last Name:</label>
+    <input [(ngModel)]="student.student.last_name" name="last_name"><br><br>
+
+    <label>Email:</label>
+    <input [(ngModel)]="student.student.email" name="email"><br><br>
+
+    <label>Phone:</label>
+    <input [(ngModel)]="student.student.phone_number" name="phone_number"><br><br>
+
+    <label>Address:</label>
+    <input [(ngModel)]="student.student.address" name="address"><br><br>
+
+    <label>Guardian:</label>
+    <input [(ngModel)]="student.guardian" name="guardian"><br><br>
+
+    <button type="submit">update</button>
+
+</form>
+</div>
+
+<app-footer></app-footer>

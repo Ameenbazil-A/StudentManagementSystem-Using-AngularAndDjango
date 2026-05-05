@@ -1,0 +1,27 @@
+<!-- <app-header></app-header> -->
+<p>login works!</p>
+
+<div class="container mt-5">
+    <h2>login</h2>
+
+<form #loginForm="ngForm" (ngSubmit)="onLogin(loginForm)"  >
+    
+
+    <div class="mb-3">
+        <label for="username" class="form-label">username</label>
+        <input type="text"  name="username" class="form-control" required [(ngModel)]="loginData.username">
+    </div>
+
+
+    <div class="mb-3">
+        <label for="password" class="form-label">password</label>
+        <input type="password"  name="password" class="form-control" required [(ngModel)]="loginData.password">
+    </div>
+
+    
+
+    <button type="submit" class="btn btn-primary">Login</button>
+</form>  
+</div>
+
+<app-footer></app-footer>
